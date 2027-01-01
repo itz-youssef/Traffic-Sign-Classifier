@@ -1,15 +1,47 @@
+# Traffic Sign Recognition | Classical ML vs MobileNetV2
 
-Traffic Sign Recognition using Classical Machine Learning and Deep Learning
-Traffic Sign Recognition using Classical Machine Learning and Deep Learning
-Feb 2026 - Mar 2026Feb 2026 - Mar 2026
-Developed an intelligent Traffic Sign Recognition system capable of automatically classifying road traffic signs using both classical machine learning techniques and deep learning models. The project was built using the German Traffic Sign Recognition Benchmark (GTSRB) dataset containing 43 traffic sign classes.
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
 
-The workflow started with data exploration and visualization to understand class distribution and inspect sample images. Images were then preprocessed and flattened to prepare them for classical machine learning algorithms. Since each image contains a large number of features, Principal Component Analysis (PCA) was applied to reduce dimensionality while retaining 95% of the important information.
+A comparative computer vision notebook using German Traffic Sign Recognition Benchmark (GTSRB) images to explore hand-engineered dimensionality reduction and transfer learning.
 
-Multiple classical machine learning models were trained and evaluated, including K-Nearest Neighbors (KNN) and Naive Bayes, to establish baseline performance.
+## Architecture
 
-To improve accuracy and leverage modern computer vision techniques, a Deep Learning approach was implemented using MobileNetV2, a pretrained convolutional neural network. The model was fine-tuned to classify 43 traffic sign categories, enabling efficient feature extraction and improved classification accuracy.
+```mermaid
+flowchart TD
+ A[GTSRB RGB images] --> B[Resize and normalize]
+ B --> C[Flatten sampled images]
+ C --> D[PCA: retain 95% variance]
+ D --> E[KNN / GaussianNB / Random Forest]
+ B --> F[ImageNet-pretrained MobileNetV2]
+ F --> G[Traffic sign classifier]
+```
 
-The system was trained using PyTorch, optimized with GPU acceleration when available, and evaluated on unseen test data. Finally, the project included prediction visualization, allowing the model to analyze new images and display predicted traffic sign classes.
-Developed an intelligent Traffic Sign Recognition system capable of automatically classifying road traffic signs using both classical machine learning techniques and deep learning models. The project was built using the German Traffic Sign Recognition Benchmark (GTSRB) dataset containing 43 traffic sign classes. The workflow started with data exploration and visualization to understand class distribution and inspect sample images. Images were then preprocessed and flattened to prepare them for classical machine learning algorithms. Since each image contains a large number of features, Principal Component Analysis (PCA) was applied to reduce dimensionality while retaining 95% of the important information. Multiple classical machine learning models were trained and evaluated, including K-Nearest Neighbors (KNN) and Naive Bayes, to establish baseline performance. To improve accuracy and leverage modern computer vision techniques, a Deep Learning approach was implemented using MobileNetV2, a pretrained convolutional neural network. The model was fine-tuned to classify 43 traffic sign categories, enabling efficient feature extraction and improved classification accuracy. The system was trained using PyTorch, optimized with GPU acceleration when available, and evaluated on unseen test data. Finally, the project included prediction visualization, allowing the model to analyze new images and display predicted traffic sign classes.
-Skills: Deep Learning · Convolutional Neural Networks (CNN) · K-Nearest Neighbors (KNN) · bayes · Machine Learning
+## Recorded notebook results
+
+| Approach | Accuracy |
+|---|---:|
+| KNN | 50.39% |
+| Gaussian Naive Bayes | 41.89% |
+| Random Forest | 72.75% |
+| MobileNetV2 | **94.10%** |
+
+The classical approaches use a subset of batches and a separate split; the MobileNetV2 pipeline uses its own test loader. The comparison is therefore exploratory rather than a controlled benchmark.
+
+## Technical focus
+
+Custom PyTorch Dataset/DataLoader, 256×256 RGB images, PCA, transfer learning, model evaluation, and single-image inference.
+
+## Reproduce the experiment
+
+1. Clone this repository and open [`traffic-sign-classifier.ipynb`](traffic-sign-classifier.ipynb) in Jupyter or a hosted notebook environment.
+2. Install the dependencies (prefer a fresh virtual environment):
+
+   ```bash
+   pip install numpy pandas opencv-python matplotlib seaborn scikit-learn torch torchvision Pillow jupyter
+   ```
+3. Attach the [GTSRB Kaggle dataset](https://www.kaggle.com/datasets/meowmeowmeowmeowmeow/gtsrb-german-traffic-sign) and adjust data paths, including the optional inference image.
+4. Run the notebook from top to bottom.
+
+## Interpretation and limitations
+
+PCA is fitted before the classical train/test split, so its reported results may be optimistic; fit it inside a pipeline for future comparisons. The notebook is not validated for safety-critical driving. See the bundled `LICENSE`.
